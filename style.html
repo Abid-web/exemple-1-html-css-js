@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Styles - Nebula Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Fond étoilé animé */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+
+        /* Génération d'étoiles */
+        .star:nth-child(1) { top: 12%; left: 18%; width: 1px; height: 1px; animation-delay: 0s; }
+        .star:nth-child(2) { top: 28%; left: 78%; width: 2px; height: 2px; animation-delay: 1s; }
+        .star:nth-child(3) { top: 42%; left: 12%; width: 1px; height: 1px; animation-delay: 2s; }
+        .star:nth-child(4) { top: 68%; left: 88%; width: 3px; height: 3px; animation-delay: 0.5s; }
+        .star:nth-child(5) { top: 8%; left: 58%; width: 1px; height: 1px; animation-delay: 1.5s; }
+        .star:nth-child(6) { top: 88%; left: 22%; width: 2px; height: 2px; animation-delay: 2.5s; }
+        .star:nth-child(7) { top: 38%; left: 92%; width: 1px; height: 1px; animation-delay: 0.8s; }
+        .star:nth-child(8) { top: 78%; left: 52%; width: 2px; height: 2px; animation-delay: 1.8s; }
+        .star:nth-child(9) { top: 58%; left: 32%; width: 1px; height: 1px; animation-delay: 2.2s; }
+        .star:nth-child(10) { top: 3%; left: 72%; width: 3px; height: 3px; animation-delay: 0.3s; }
+        .star:nth-child(11) { top: 92%; left: 8%; width: 1px; height: 1px; animation-delay: 1.3s; }
+        .star:nth-child(12) { top: 32%; left: 42%; width: 2px; height: 2px; animation-delay: 2.8s; }
+        .star:nth-child(13) { top: 72%; left: 68%; width: 1px; height: 1px; animation-delay: 0.7s; }
+        .star:nth-child(14) { top: 48%; left: 3%; width: 2px; height: 2px; animation-delay: 1.7s; }
+        .star:nth-child(15) { top: 82%; left: 48%; width: 1px; height: 1px; animation-delay: 2.3s; }
+        .star:nth-child(16) { top: 22%; left: 38%; width: 2px; height: 2px; animation-delay: 0.9s; }
+        .star:nth-child(17) { top: 62%; left: 98%; width: 1px; height: 1px; animation-delay: 1.9s; }
+        .star:nth-child(18) { top: 98%; left: 62%; width: 3px; height: 3px; animation-delay: 2.6s; }
+        .star:nth-child(19) { top: 52%; left: 38%; width: 1px; height: 1px; animation-delay: 0.4s; }
+        .star:nth-child(20) { top: 5%; left: 82%; width: 2px; height: 2px; animation-delay: 1.4s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+
+        /* Particules flottantes */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 12s infinite linear;
+        }
+
+        .particle:nth-child(1) { top: -10px; left: 15%; width: 4px; height: 4px; animation-delay: 0s; }
+        .particle:nth-child(2) { top: -10px; left: 35%; width: 6px; height: 6px; animation-delay: 3s; }
+        .particle:nth-child(3) { top: -10px; left: 55%; width: 3px; height: 3px; animation-delay: 6s; }
+        .particle:nth-child(4) { top: -10px; left: 75%; width: 5px; height: 5px; animation-delay: 9s; }
+
+        @keyframes float {
+            0% { transform: translateY(-10px) rotateZ(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(100vh) rotateZ(360deg); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            padding: 40px 30px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 100;
+            position: relative;
+            text-align: center;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.02), transparent);
+            animation: headerShine 6s infinite;
+        }
+
+        @keyframes headerShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .header-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f5ff, #ff006e, #8338ec, #3a86ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 4s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Contenu principal */
+        .main-content {
+            flex: 1;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Grid des produits */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 8s ease-in-out infinite;
+        }
+
+        .product-card:nth-child(even) {
+            animation-delay: -4s;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: cardShine 5s infinite;
+        }
+
+        @keyframes cardShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #00f5ff;
+            box-shadow: 0 20px 40px rgba(0, 245, 255, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 245, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .product-details {
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product-size {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .product-price {
+            color: #00f5ff;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .product-availability {
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .available {
+            color: #06ffa5;
+            background: rgba(6, 255, 165, 0.1);
+            border: 1px solid rgba(6, 255, 165, 0.3);
+        }
+
+        .out-of-stock {
+            color: #ff006e;
+            background: rgba(255, 0, 110, 0.1);
+            border: 1px solid rgba(255, 0, 110, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            width: 100%;
+            padding: 40px 30px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid rgba(0, 245, 255, 0.3);
+            z-index: 1001;
+            position: relative;
+            box-shadow: 0 -10px 30px rgba(0, 245, 255, 0.1);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.02), transparent);
+            animation: footerShine 6s infinite;
+        }
+
+        @keyframes footerShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .footer-btn:hover {
+            border-color: #00f5ff;
+            background: rgba(0, 245, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 245, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .footer-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Icônes sociales */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.1), transparent);
+            transform: scale(0);
+            transition: transform 0.4s ease;
+        }
+
+        .social-icon:hover {
+            border-color: #00f5ff;
+            background: rgba(0, 245, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .social-icon:hover::before {
+            transform: scale(1);
+        }
+
+        /* Design responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header-title {
+                font-size: 2.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            
+            .footer-buttons {
+                gap: 15px;
+            }
+            
+            .footer-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+            
+            .social-icons {
+                gap: 20px;
+            }
+            
+            .social-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: 1.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-btn {
+                width: 200px;
+            }
+        }
+    .product-image {
+    width: 100%;
+    height: 250px; /* tu peux ajuster la hauteur */
+    border-radius: 12px;
+    overflow: hidden; /* cache ce qui dépasse */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* garde le ratio et remplit proprement */
+    border-radius: 12px;
+}
+    </style>
+</head>
+<body>
+    <!-- Fond étoilé -->
+    <div class="starfield">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- Particules flottantes -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1 class="header-title">Our Styles</h1>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <div class="products-grid">
+            <!-- Produit 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span><img src="image1.jpeg"></span>
+                </div>
+                <div class="product-details">
+                    <div class="product-info">
+                        <div class="product-size">Size: Medium</div>
+                        <div class="product-price">Price: $120</div>
+                    </div>
+                    <div class="product-availability available">Available</div>
+                </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span><img src="image2.jpeg"></span>
+                </div>
+                <div class="product-details">
+                    <div class="product-info">
+                        <div class="product-size">Size: Large</div>
+                        <div class="product-price">Price: $150</div>
+                    </div>
+                    <div class="product-availability out-of-stock">Out of stock</div>
+                </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span><img src="image3.jpeg"></span>
+                </div>
+                <div class="product-details">
+                    <div class="product-info">
+                        <div class="product-size">Size: Small</div>
+                        <div class="product-price">Price: $90</div>
+                    </div>
+                    <div class="product-availability available">Available</div>
+                </div>
+            </div>
+
+            <!-- Produit 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span><img src="image4.jpeg"></span>
+                </div>
+                <div class="product-details">
+                    <div class="product-info">
+                        <div class="product-size">Size: Extra Large</div>
+                        <div class="product-price">Price: $180</div>
+                    </div>
+                    <div class="product-availability available">Available</div>
+                </div>
+            </div>
+
+            <!-- Produit 5 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span><img src="image5.jpeg"></span>
+                </div>
+                <div class="product-details">
+                    <div class="product-info">
+                        <div class="product-size">Size: Medium</div>
+                        <div class="product-price">Price: $135</div>
+                    </div>
+                    <div class="product-availability out-of-stock">Out of stock</div>
+                </div>
+            </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-buttons">
+                <a href="inscription.html" class="footer-btn">Sign In</a>
+                <a href="login.html" class="footer-btn">Log In</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#" class="social-icon" aria-label="Facebook">📘</a>
+                <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

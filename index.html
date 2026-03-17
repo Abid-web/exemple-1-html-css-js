@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula - Explore the Cosmos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: white;
+        }
+
+        /* Fond étoilé animé */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+
+        /* Génération d'étoiles avec positions aléatoires */
+        .star:nth-child(1) { top: 12%; left: 18%; width: 1px; height: 1px; animation-delay: 0s; }
+        .star:nth-child(2) { top: 28%; left: 78%; width: 2px; height: 2px; animation-delay: 1s; }
+        .star:nth-child(3) { top: 42%; left: 12%; width: 1px; height: 1px; animation-delay: 2s; }
+        .star:nth-child(4) { top: 68%; left: 88%; width: 3px; height: 3px; animation-delay: 0.5s; }
+        .star:nth-child(5) { top: 8%; left: 58%; width: 1px; height: 1px; animation-delay: 1.5s; }
+        .star:nth-child(6) { top: 88%; left: 22%; width: 2px; height: 2px; animation-delay: 2.5s; }
+        .star:nth-child(7) { top: 38%; left: 92%; width: 1px; height: 1px; animation-delay: 0.8s; }
+        .star:nth-child(8) { top: 78%; left: 52%; width: 2px; height: 2px; animation-delay: 1.8s; }
+        .star:nth-child(9) { top: 58%; left: 32%; width: 1px; height: 1px; animation-delay: 2.2s; }
+        .star:nth-child(10) { top: 3%; left: 72%; width: 3px; height: 3px; animation-delay: 0.3s; }
+        .star:nth-child(11) { top: 92%; left: 8%; width: 1px; height: 1px; animation-delay: 1.3s; }
+        .star:nth-child(12) { top: 32%; left: 42%; width: 2px; height: 2px; animation-delay: 2.8s; }
+        .star:nth-child(13) { top: 72%; left: 68%; width: 1px; height: 1px; animation-delay: 0.7s; }
+        .star:nth-child(14) { top: 48%; left: 3%; width: 2px; height: 2px; animation-delay: 1.7s; }
+        .star:nth-child(15) { top: 82%; left: 48%; width: 1px; height: 1px; animation-delay: 2.3s; }
+        .star:nth-child(16) { top: 22%; left: 38%; width: 2px; height: 2px; animation-delay: 0.9s; }
+        .star:nth-child(17) { top: 62%; left: 98%; width: 1px; height: 1px; animation-delay: 1.9s; }
+        .star:nth-child(18) { top: 98%; left: 62%; width: 3px; height: 3px; animation-delay: 2.6s; }
+        .star:nth-child(19) { top: 52%; left: 38%; width: 1px; height: 1px; animation-delay: 0.4s; }
+        .star:nth-child(20) { top: 5%; left: 82%; width: 2px; height: 2px; animation-delay: 1.4s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+
+        /* Particules flottantes */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 12s infinite linear;
+        }
+
+        .particle:nth-child(1) { top: -10px; left: 15%; width: 4px; height: 4px; animation-delay: 0s; }
+        .particle:nth-child(2) { top: -10px; left: 35%; width: 6px; height: 6px; animation-delay: 3s; }
+        .particle:nth-child(3) { top: -10px; left: 55%; width: 3px; height: 3px; animation-delay: 6s; }
+        .particle:nth-child(4) { top: -10px; left: 75%; width: 5px; height: 5px; animation-delay: 9s; }
+
+        @keyframes float {
+            0% { transform: translateY(-10px) rotateZ(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(100vh) rotateZ(360deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 30px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.02), transparent);
+            animation: navShine 8s infinite;
+        }
+
+        @keyframes navShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f5ff, #ff006e, #8338ec);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: brandGlow 3s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+            z-index: 1;
+            position: relative;
+        }
+
+        @keyframes brandGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover {
+            border-color: #00f5ff;
+            background: rgba(0, 245, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 245, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Contenu principal */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 100px 20px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-section {
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 50px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00f5ff, #ff006e, #8338ec, #3a86ff, #06ffa5);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            animation: heroGradient 6s ease-in-out infinite;
+            line-height: 1.1;
+        }
+
+        @keyframes heroGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .glass-container {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 
+                0 25px 45px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: containerFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes containerFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .glass-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            animation: containerShine 4s infinite;
+        }
+
+        @keyframes containerShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00f5ff, #ff006e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Design responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .brand {
+                font-size: 1.5rem;
+            }
+            
+            .nav-buttons {
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                padding: 10px 18px;
+                font-size: 13px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .glass-container {
+                padding: 30px 25px;
+                margin: 0 15px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+            
+            .brand {
+                font-size: 1.3rem;
+            }
+        }
+        .footer {
+    margin-top: 80px;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.02); /* fond transparent avec effet */
+    backdrop-filter: blur(15px);           /* effet de flou type glass */
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* ligne fine en haut */
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8); /* texte visible sur fond sombre */
+    font-size: 0.95rem;
+    z-index: 10;
+    position: relative;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.contact-label {
+    font-weight: 600;
+    color: #00f5ff;
+    font-size: 0.9rem;
+}
+
+.contact-value {
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+.footer .contact-value:hover {
+    color: #00f5ff;
+    transition: color 0.3s ease;
+}
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* aligne tout à droite */
+    gap: 20px;
+}
+.footer {
+  margin-top: 80px;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  position: relative;
+  z-index: 10;
+  user-select: none;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Partie gauche (social + newsletter) */
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  flex: 1 1 60%;
+  min-width: 280px;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 20px;
+  font-size: 1.6rem;
+}
+
+.social-icons a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+
+.social-icons a:hover {
+  color: #00f5ff;
+  transform: scale(1.2);
+}
+
+.social-icons a::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00f5ff;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.social-icons a:hover::after {
+  opacity: 1;
+}
+
+/* Newsletter */
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  max-width: 400px;
+}
+
+.newsletter-form input[type="email"] {
+  flex-grow: 1;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.newsletter-form input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.newsletter-form input[type="email"]:focus {
+  border-color: #00f5ff;
+}
+
+.newsletter-form button {
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: none;
+  background: #00f5ff;
+  color: #0a0a0a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.newsletter-form button:hover {
+  background: #00c7e7;
+  transform: scale(1.05);
+}
+
+/* Partie droite (contacts) */
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1 1 35%;
+  min-width: 220px;
+  align-items: flex-end;
+}
+
+/* Contact items */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-icon {
+  font-size: 1.7rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-label {
+  font-weight: 600;
+  color: #00f5ff;
+  font-size: 0.9rem;
+}
+
+.contact-value {
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.contact-value:hover {
+  color: #00f5ff;
+}
+
+/* Copyright */
+.footer p {
+  margin-top: 30px;
+  font-size: 0.85rem;
+  opacity: 0.6;
+  text-align: right;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer-left, .footer-right {
+    flex: unset;
+    width: 100%;
+    align-items: center !important;
+    text-align: center;
+  }
+  .footer-right {
+    margin-top: 30px;
+  }
+  .contact-info {
+    align-items: center;
+  }
+  .newsletter-form {
+    max-width: 100%;
+    flex-direction: column;
+  }
+  .newsletter-form button {
+    width: 100%;
+  }
+  .newsletter-form input[type="email"] {
+    width: 100%;
+  }
+  .footer p {
+    text-align: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+    <!-- Fond étoilé -->
+    <div class="starfield">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- Particules flottantes -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="brand">Our socity</div>
+        <div class="nav-buttons">
+            <a href="inscription.html" class="nav-btn">Sign In</a>
+            <a href="login.html" class="nav-btn">Log In</a>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="hero-title">Ojja and Wear</h1>
+            <p style="font-size: 1.1rem; line-height: 1.6; color: #e0e0e0;">
+                Discover the art of self-expression through style
+            </p>
+        </section>
+
+        <div class="glass-container">
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">🎽</div>
+                    <h3 class="feature-title">Our style</h3>
+                     <a href="style.html" class="nav-btn">Discover our styles</a>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👔⭐</div>
+                    <h3 class="feature-title">Our models stars</h3>
+                    <a href="models.html" class="nav-btn">Discover our styles</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+          <div class="footer-left">
+            <div class="social-icons">
+              <a href="#" aria-label="Facebook">🔵</a>
+              <a href="#" aria-label="Twitter">🐦</a>
+              <a href="#" aria-label="Instagram">📸</a>
+            </div>
+      
+            <form class="newsletter-form" aria-label="Newsletter Subscription">
+              <input type="email" placeholder="Subscribe to newsletter" required>
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+      
+          <div class="footer-right">
+            <div class="contact-item">
+              <div class="contact-icon">📧</div>
+              <div class="contact-info">
+                <span class="contact-label">Email</span>
+                <span class="contact-value">contact@nebula.space</span>
+              </div>
+            </div>
+      
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-info">
+                <span class="contact-label">Phone</span>
+                <span class="contact-value">+1 (555) 123-SPACE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <p class="copyright">
+          &copy; 2025 Nebula. All rights reserved.
+        </p>
+      </footer>
+</body>
+</html>

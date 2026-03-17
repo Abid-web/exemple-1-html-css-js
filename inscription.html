@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Registration</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0a0a0a; min-height: 100vh; overflow-x: hidden; position: relative; }
+
+  /* Fond étoilé */
+  .starfield { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 100%); }
+  .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 4s infinite ease-in-out; }
+  @keyframes twinkle { 0%,100%{opacity:0.3;transform:scale(1);}50%{opacity:1;transform:scale(1.3);} }
+
+  /* Particules flottantes */
+  .floating-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .particle { position: absolute; background: rgba(255,255,255,0.1); border-radius: 50%; animation: float 8s infinite linear; }
+  @keyframes float { 0% { transform: translateY(-10px); opacity: 0; } 50% { opacity: 0.3; } 100% { transform: translateY(100vh); opacity: 0; } }
+
+  /* Conteneur principal */
+  .container { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; position: relative; z-index: 10; }
+
+  /* Carte */
+  .glass-card { background: rgba(10,10,10,0.7); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 40px; width: 100%; max-width: 450px; }
+  .title { text-align: center; font-size: 2.8rem; font-weight: 800; background: linear-gradient(135deg,#00f5ff,#ff006e,#8338ec,#3a86ff,#06ffa5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 40px; }
+
+  /* Formulaire */
+  .form { display: flex; flex-direction: column; gap: 25px; }
+  .form-group { position: relative; }
+  .form-input { width: 100%; padding: 18px 20px; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 16px; outline: none;}
+  .form-label { position: absolute; top:50%; left:20px; transform: translateY(-50%); color: rgba(255,255,255,0.5); font-size:16px; transition:0.4s;}
+  .form-input:focus + .form-label, .form-input:valid + .form-label { top:-8px; left:16px; font-size:12px; color:#00f5ff;}
+  .submit-btn { padding: 18px 24px; background: linear-gradient(135deg,#00f5ff,#ff006e,#8338ec,#3a86ff); border: none; border-radius:12px; color:white; font-size:18px; font-weight:700; cursor:pointer;}
+  .error-message { color:red; font-size:14px; margin-top:5px; }
+
+  /* Bouton photo stylé */
+  .file-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: linear-gradient(135deg,#00f5ff,#ff006e,#8338ec,#3a86ff);
+    color:#fff;
+    font-weight:600;
+    border-radius:50px;
+    cursor:pointer;
+    text-align:center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .file-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0,245,255,0.3);
+  }
+
+  /* Aperçu image */
+  #previewImg { max-width:250px; border-radius:8px; margin-top:10px; }
+</style>
+</head>
+<body>
+<header class="welcome-header"><h2 style="color:white;">Welcome dear 😊</h2></header>
+
+<div class="starfield"></div>
+<div class="floating-particles"></div>
+
+<div class="container">
+  <div class="glass-card">
+    <h1 class="title">Sign in</h1>
+    <form class="form" onsubmit="return validateForm()">
+      <div class="form-group">
+        <input type="text" class="form-input" id="fullname" required>
+        <label for="fullname" class="form-label">Full Name</label>
+      </div>
+
+      <div class="form-group">
+        <input type="email" class="form-input" id="email" required>
+        <label for="email" class="form-label">Email Address</label>
+      </div>
+
+      <div class="form-group">
+        <input type="password" class="form-input" id="password" required>
+        <label for="password" class="form-label">Password</label>
+      </div>
+
+      <div class="form-group">
+        <input type="password" class="form-input" id="confirm-password" required>
+        <label for="confirm-password" class="form-label">Confirm Password</label>
+      </div>
+
+      <!-- Champ photo -->
+      <div class="form-group">
+        <input type="file" id="profilePic" accept="image/*" style="display:none;">
+        <label for="profilePic" class="file-btn">Choisir votre photo</label>
+      </div>
+
+      <!-- Aperçu image -->
+      <div style="text-align:center;">
+        <img id="previewImg" src="default-avatar.png" alt="Preview">
+      </div>
+
+      <button type="submit" class="submit-btn">Hello between us</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const defaultImg = 'default-avatar.png';
+const profilePicInput = document.getElementById('profilePic');
+const previewImg = document.getElementById('previewImg');
+
+// Prévisualisation image
+profilePicInput.addEventListener('change', function() {
+  const file = this.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      previewImg.src = e.target.result;
+    }
+    reader.readAsDataURL(file);
+  } else {
+    previewImg.src = defaultImg;
+  }
+});
+
+function validateForm(){
+  const fullname = document.getElementById('fullname').value.trim();
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirm-password').value;
+
+  if(fullname === ""){
+      alert("Le nom complet est obligatoire.");
+      return false;
+  }
+
+  if(password !== confirmPassword){
+      alert("Les mots de passe ne correspondent pas.");
+      return false;
+  }
+
+  // Sauvegarde du nom et du mdp dans localStorage
+  localStorage.setItem("username", fullname);
+  localStorage.setItem("password", password);
+
+  // Sauvegarde de la photo
+  if(profilePicInput.files && profilePicInput.files[0]){
+      const reader = new FileReader();
+      reader.onload = function(e){
+          localStorage.setItem("pdp", e.target.result);
+          window.location.href = "afterconnect.html";
+      }
+      reader.readAsDataURL(profilePicInput.files[0]);
+  } else {
+      localStorage.setItem("pdp", defaultImg);
+      window.location.href = "afterconnect.html";
+  }
+
+  return false;
+}
+</script>
+</body>
+</html>

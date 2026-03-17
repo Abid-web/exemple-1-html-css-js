@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Styles - Nebula Collection</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0a0a;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(10px);
+    }
+    .header-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg,#00f5ff,#ff006e,#8338ec,#3a86ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Grid Produits */
+    .main-content {
+      flex: 1;
+      padding: 30px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .product-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(0,245,255,0.3);
+    }
+    .product-image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .product-details {
+      padding: 15px;
+    }
+    .product-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .product-availability {
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .available { color: #06ffa5; }
+    .out-of-stock { color: #ff4d6d; }
+
+    /* Sélecteur */
+    .product-select {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .product-select input {
+      transform: scale(1.3);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 20px;
+      text-align: center;
+      background: rgba(255,255,255,0.02);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-btn {
+      padding: 12px 20px;
+      background: linear-gradient(135deg,#00f5ff,#ff006e,#8338ec);
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+    .footer-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0,245,255,0.4);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="header-title">Our Styles</h1>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="main-content">
+    <div class="products-grid">
+      <!-- Produit 1 -->
+      <div class="product-card" data-name="Medium" data-price="$120" data-img="image1.jpeg">
+        <div class="product-image">
+          <img src="image1.jpeg" alt="Medium">
+        </div>
+        <div class="product-details">
+          <div class="product-info">
+            <div class="product-size">Size: Medium</div>
+            <div class="product-price">Price: $120</div>
+          </div>
+          <div class="product-availability available">Available</div>
+          <div class="product-select">
+            <input type="radio" name="selectedProduct">
+            <label>Choose this model</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produit 2 -->
+      <div class="product-card" data-name="Large" data-price="$150" data-img="image2.jpeg">
+        <div class="product-image">
+          <img src="image2.jpeg" alt="Large">
+        </div>
+        <div class="product-details">
+          <div class="product-info">
+            <div class="product-size">Size: Large</div>
+            <div class="product-price">Price: $150</div>
+          </div>
+          <div class="product-availability out-of-stock">Out of stock</div>
+          <div class="product-select">
+            <input type="radio" name="selectedProduct">
+            <label>Choose this model</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produit 3 -->
+      <div class="product-card" data-name="Small" data-price="$90" data-img="image3.jpeg">
+        <div class="product-image">
+          <img src="image3.jpeg" alt="Small">
+        </div>
+        <div class="product-details">
+          <div class="product-info">
+            <div class="product-size">Size: Small</div>
+            <div class="product-price">Price: $90</div>
+          </div>
+          <div class="product-availability available">Available</div>
+          <div class="product-select">
+            <input type="radio" name="selectedProduct">
+            <label>Choose this model</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produit 4 -->
+      <div class="product-card" data-name="Extra Large" data-price="$180" data-img="image4.jpeg">
+        <div class="product-image">
+          <img src="image4.jpeg" alt="Extra Large">
+        </div>
+        <div class="product-details">
+          <div class="product-info">
+            <div class="product-size">Size: Extra Large</div>
+            <div class="product-price">Price: $180</div>
+          </div>
+          <div class="product-availability available">Available</div>
+          <div class="product-select">
+            <input type="radio" name="selectedProduct">
+            <label>Choose this model</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produit 5 -->
+      <div class="product-card" data-name="Medium" data-price="$135" data-img="image5.jpeg">
+        <div class="product-image">
+          <img src="image5.jpeg" alt="Medium">
+        </div>
+        <div class="product-details">
+          <div class="product-info">
+            <div class="product-size">Size: Medium</div>
+            <div class="product-price">Price: $135</div>
+          </div>
+          <div class="product-availability out-of-stock">Out of stock</div>
+          <div class="product-select">
+            <input type="radio" name="selectedProduct">
+            <label>Choose this model</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <button id="commandBtn" class="footer-btn">Command now</button>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    document.getElementById("commandBtn").addEventListener("click", () => {
+      const products = document.querySelectorAll(".product-card");
+      let selected = null;
+
+      products.forEach(card => {
+        const input = card.querySelector("input[type='radio']");
+        if (input.checked) {
+          selected = {
+            name: card.dataset.name,
+            price: card.dataset.price,
+            img: card.dataset.img
+          };
+        }
+      });
+
+      if (!selected) {
+        alert("⚠️ Please choose a model before ordering!");
+        return;
+      }
+
+      // Sauvegarder dans localStorage
+      localStorage.setItem("selectedProduct", JSON.stringify(selected));
+
+      // Aller vers la page de paiement
+      window.location.href = "paiment.html";
+    });
+  </script>
+</body>
+</html>

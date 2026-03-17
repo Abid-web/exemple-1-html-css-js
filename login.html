@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animation des étoiles - Fond spatial */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+
+        /* Génération de 25 étoiles avec positions et tailles aléatoires */
+        .star:nth-child(1) { top: 15%; left: 20%; width: 1px; height: 1px; animation-delay: 0s; }
+        .star:nth-child(2) { top: 25%; left: 80%; width: 2px; height: 2px; animation-delay: 1s; }
+        .star:nth-child(3) { top: 45%; left: 15%; width: 1px; height: 1px; animation-delay: 2s; }
+        .star:nth-child(4) { top: 65%; left: 85%; width: 3px; height: 3px; animation-delay: 0.5s; }
+        .star:nth-child(5) { top: 10%; left: 60%; width: 1px; height: 1px; animation-delay: 1.5s; }
+        .star:nth-child(6) { top: 85%; left: 25%; width: 2px; height: 2px; animation-delay: 2.5s; }
+        .star:nth-child(7) { top: 35%; left: 90%; width: 1px; height: 1px; animation-delay: 0.8s; }
+        .star:nth-child(8) { top: 75%; left: 55%; width: 2px; height: 2px; animation-delay: 1.8s; }
+        .star:nth-child(9) { top: 55%; left: 30%; width: 1px; height: 1px; animation-delay: 2.2s; }
+        .star:nth-child(10) { top: 5%; left: 75%; width: 3px; height: 3px; animation-delay: 0.3s; }
+        .star:nth-child(11) { top: 90%; left: 10%; width: 1px; height: 1px; animation-delay: 1.3s; }
+        .star:nth-child(12) { top: 30%; left: 45%; width: 2px; height: 2px; animation-delay: 2.8s; }
+        .star:nth-child(13) { top: 70%; left: 70%; width: 1px; height: 1px; animation-delay: 0.7s; }
+        .star:nth-child(14) { top: 40%; left: 5%; width: 2px; height: 2px; animation-delay: 1.7s; }
+        .star:nth-child(15) { top: 80%; left: 50%; width: 1px; height: 1px; animation-delay: 2.3s; }
+        .star:nth-child(16) { top: 20%; left: 35%; width: 2px; height: 2px; animation-delay: 0.9s; }
+        .star:nth-child(17) { top: 60%; left: 95%; width: 1px; height: 1px; animation-delay: 1.9s; }
+        .star:nth-child(18) { top: 95%; left: 65%; width: 3px; height: 3px; animation-delay: 2.6s; }
+        .star:nth-child(19) { top: 50%; left: 40%; width: 1px; height: 1px; animation-delay: 0.4s; }
+        .star:nth-child(20) { top: 8%; left: 85%; width: 2px; height: 2px; animation-delay: 1.4s; }
+        .star:nth-child(21) { top: 88%; left: 35%; width: 1px; height: 1px; animation-delay: 2.4s; }
+        .star:nth-child(22) { top: 38%; left: 75%; width: 2px; height: 2px; animation-delay: 0.6s; }
+        .star:nth-child(23) { top: 78%; left: 20%; width: 1px; height: 1px; animation-delay: 1.6s; }
+        .star:nth-child(24) { top: 18%; left: 50%; width: 3px; height: 3px; animation-delay: 2.9s; }
+        .star:nth-child(25) { top: 68%; left: 80%; width: 1px; height: 1px; animation-delay: 0.2s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Particules flottantes supplémentaires */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 8s infinite linear;
+        }
+
+        .particle:nth-child(1) { top: -10px; left: 10%; width: 4px; height: 4px; animation-delay: 0s; }
+        .particle:nth-child(2) { top: -10px; left: 30%; width: 6px; height: 6px; animation-delay: 2s; }
+        .particle:nth-child(3) { top: -10px; left: 50%; width: 3px; height: 3px; animation-delay: 4s; }
+        .particle:nth-child(4) { top: -10px; left: 70%; width: 5px; height: 5px; animation-delay: 6s; }
+        .particle:nth-child(5) { top: -10px; left: 90%; width: 4px; height: 4px; animation-delay: 1s; }
+
+        @keyframes float {
+            0% { transform: translateY(-10px) rotateZ(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(100vh) rotateZ(360deg); opacity: 0; }
+        }
+
+        /* Conteneur principal */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Carte glassmorphism */
+        .glass-card {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 
+                0 25px 45px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes cardAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Effet de brillance subtile sur la carte */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Titre principal */
+        .title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f5ff, #ff006e, #8338ec, #3a86ff, #06ffa5);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            animation: gradientFlow 4s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Formulaire */
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Groupes de champs */
+        .form-group {
+            position: relative;
+        }
+
+        /* Champs input */
+        .form-input {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 400;
+            outline: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #00f5ff;
+            box-shadow: 
+                0 0 20px rgba(0, 245, 255, 0.3),
+                0 0 40px rgba(0, 245, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-input:focus::placeholder {
+            color: rgba(0, 245, 255, 0.6);
+            transform: translateX(5px);
+        }
+
+        /* Labels flottants */
+        .form-label {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+            font-weight: 400;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 6px;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-input:focus + .form-label,
+        .form-input:valid + .form-label {
+            top: -8px;
+            left: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #00f5ff;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(255, 0, 110, 0.1));
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+        }
+
+        /* Bouton de soumission */
+        .submit-btn {
+            margin-top: 20px;
+            padding: 18px 24px;
+            background: linear-gradient(135deg, #00f5ff, #ff006e, #8338ec, #3a86ff);
+            background-size: 300% 300%;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: btnGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes btnGlow {
+            0%, 100% { background-position: 0% 50%; box-shadow: 0 5px 25px rgba(0, 245, 255, 0.3); }
+            50% { background-position: 100% 50%; box-shadow: 0 5px 25px rgba(255, 0, 110, 0.3); }
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 245, 255, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Design responsive */
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 30px 25px;
+                margin: 15px;
+            }
+            
+            .title {
+                font-size: 2.2rem;
+                margin-bottom: 30px;
+            }
+            
+            .form-input {
+                padding: 16px 18px;
+                font-size: 15px;
+            }
+            
+            .form-label {
+                font-size: 15px;
+                left: 18px;
+            }
+            
+            .form-input:focus + .form-label,
+            .form-input:valid + .form-label {
+                font-size: 11px;
+                left: 14px;
+            }
+            
+            .submit-btn {
+                padding: 16px 20px;
+                font-size: 16px;
+            }
+        }
+
+        /* Effet de pulsation subtile sur la carte */
+        .glass-card {
+            animation: cardAppear 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                       subtlePulse 8s ease-in-out infinite 2s;
+        }
+
+        @keyframes subtlePulse {
+            0%, 100% { box-shadow: 0 25px 45px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05); }
+            50% { box-shadow: 0 25px 45px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 245, 255, 0.1); }
+        }
+        .welcome-header {
+    position: relative;
+    z-index: 15;
+    text-align: center;
+    padding: 20px 30px;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 20px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 0 25px rgba(0, 245, 255, 0.1),
+                0 0 10px rgba(255, 0, 110, 0.1);
+    
+    width: max-content;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+
+    animation: fadeSlideIn 1.2s ease-out forwards;
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+@keyframes fadeSlideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header class="welcome-header">
+        <h2>We are happy to see you again 😊</h2>
+    </header>
+    <!-- Fond étoilé -->
+    <div class="starfield">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- Particules flottantes -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <div class="glass-card">
+            <h1 class="title">Log in</h1>
+            
+            <form class="form">
+                
+                <div class="form-group">
+                    <input type="email" class="form-input" id="email" required>
+                    <label for="email" class="form-label">Email Address</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" id="password" required>
+                    <label for="password" class="form-label">Password</label>
+                </div>
+    
+                <button type="submit" class="submit-btn">
+                   Hello in your home
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
